@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = "mysql://root:12345678@localhost:3306/utunzi_flaskdb"
+app.config['SQLALCHEMY_DATABASE_URI'] = "postgresql+psycopg2://utunzi:Utunzi2025@localhost:5432/utunzi_flaskdb"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)

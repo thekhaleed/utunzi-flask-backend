@@ -1,4 +1,5 @@
 from flask import Blueprint, request
+from flask_cors import cross_origin
 from flask_jwt_extended import jwt_required
 from app.controllers import loginController
 from app.controllers.loginController import login_user, verify_token

@@ -1,8 +1,8 @@
-"""Initial migration
+"""Switch to Postgres
 
-Revision ID: 7b61b7f5739a
+Revision ID: 007ed869a697
 Revises: 
-Create Date: 2025-04-29 23:01:06.272973
+Create Date: 2025-09-09 15:36:07.311106
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '7b61b7f5739a'
+revision = '007ed869a697'
 down_revision = None
 branch_labels = None
 depends_on = None

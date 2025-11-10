@@ -4,6 +4,7 @@ from app.models import db
 from dotenv import load_dotenv
 import os
 from flask_migrate import Migrate
+from app.config import Config
 from flask_jwt_extended import JWTManager
 
 # Load environment variables
@@ -20,10 +21,11 @@ from app.routes.subscriberRoutes import subscriber_bp
 from app.routes.userRoutes import user_bp
 from app.routes.loginRoutes import login_bp
 
-jwt = JWTManager()
-
 def create_app():
     app = Flask(__name__)
+    app.config.from_object(Config)
+
+    jwt = JWTManager(app)
     
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
@@ -32,9 +34,10 @@ def create_app():
     jwt.init_app(app)
 
     db.init_app(app)
-    CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
-    # CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}}, supports_credentials=True)
-    # CORS(app, origins="http://localhost:3000", supports_credentials=True)
+
+
+    CORS(app, supports_credentials=True, origins=["http://localhost:3000", "http://localhost:3001", "https://utunziafrica.org"])
+
     migrate = Migrate(app, db)
 
     # Register Blueprints

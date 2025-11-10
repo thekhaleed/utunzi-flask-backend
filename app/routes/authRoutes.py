@@ -5,7 +5,8 @@ from app.controllers.authController import (
     create_auth,
     get_auth_by_user_id,
     update_auth,
-    delete_auth
+    delete_auth,
+    # bootstrap_auth
 )
 from  app.models.userModel import User
 
@@ -19,7 +20,7 @@ def get_current_user():
 # Create Auth (admin only)
 @auth_bp.route("", methods=["POST"])
 @jwt_required()
-def create_auth_route():
+def create_auth():
     data = request.get_json()
     current_user = get_current_user()
     return create_auth(data, current_user)
@@ -47,3 +48,11 @@ def update_auth_route(user_id):
 def delete_auth_route(user_id):
     current_user = get_current_user()
     return delete_auth(user_id, current_user)
+
+# @auth_bp.route("/register", methods=["POST"])
+# def register():
+#     data = request.get_json()
+#     print(data)
+#     return bootstrap_auth(data)
+
+    

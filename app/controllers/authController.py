@@ -1,6 +1,21 @@
+from flask import request
+from flask_jwt_extended import get_jwt_identity, jwt_required
 from app.models.authModel import Auth
 from app.models import db
 from werkzeug.security import generate_password_hash
+
+from app.models.userModel import User
+
+
+def admin_create(data, current_user):
+    if not current_user or not current_user.is_admin:
+        return {"error": "Unauthorized"}, 403
+
+    hashed_pw = generate_password_hash(data['password'])
+    auth = Auth(user_id=data['userID'], password=hashed_pw)
+    db.session.add(auth)
+    db.session.commit()
+    return {"message": "Auth created successfully"}, 201
 
 # Create Auth (admin only)
 def create_auth(data, current_user):
@@ -44,3 +59,11 @@ def delete_auth(user_id, current_user):
     db.session.delete(auth)
     db.session.commit()
     return {"message": "Auth deleted"}, 200
+
+def bootstrap_auth(data):
+    if Auth.query.count() == 0:
+        hashed_pw = generate_password_hash(data['password'])
+        auth = Auth(userID=data['userID'], password=hashed_pw)
+        db.session.add(auth)
+        db.session.commit()
+        return {"message": "First auth created (bootstrap mode)"}, 201

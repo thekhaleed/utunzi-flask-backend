@@ -1,4 +1,4 @@
-from flask import Blueprint
+from flask import Blueprint, request
 from app.controllers import blogsController
 from app.middleware.authMiddleware import login_required, admin_required
 
@@ -14,8 +14,9 @@ def get_blog(blog_id):
 
 @blog_bp.route('/blogs', methods=['POST'])
 @admin_required
-def create_blog():
-    return blogsController.create_blog()
+def create_blog(current_user):
+    data = request.get_json()
+    return blogsController.create_blog(data, current_user)
 
 @blog_bp.route('/blogs/<int:blog_id>', methods=['PUT'])
 @admin_required
@@ -24,5 +25,5 @@ def update_blog(blog_id):
 
 @blog_bp.route('/blogs/<int:blog_id>', methods=['DELETE'])
 @admin_required
-def delete_blog(blog_id):
-    return blogsController.delete_blog(blog_id)
+def delete_blog(blog_id, current_user):
+    return blogsController.delete_blog(blog_id, current_user)
